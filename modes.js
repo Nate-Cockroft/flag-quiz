@@ -9,6 +9,7 @@ const MODES = {
     classic: "classic",
     casual: "casual",
     hard: "hard",
+    expert: "expert",
     reverse: "reverse",
     daily: "daily",
     twoPlayer: "two-player"
@@ -18,10 +19,17 @@ const MODE_LABELS = {
     classic: "Classic",
     casual: "Casual",
     hard: "Hard",
+    expert: "Expert",
     reverse: "Reverse",
     daily: "Daily Flag",
     twoPlayer: "Two Player"
 };
+
+function getAnswerCount() {
+    if(game.mode === MODES.expert) return 16;
+    if(game.mode === MODES.hard) return 8;
+    return 4;
+}
 
 function loadMode() {
     const mode = localStorage.getItem(MODE_KEY);
@@ -70,8 +78,7 @@ function getDailyQuestion(pool) {
     return pool[getDayIndex() % pool.length];
 }
 
-// Builds 8 options for hard mode: the original 4 plus 4 random
-// distractor names pulled from the rest of the pool.
+// Expands the original answers with random distractors for Hard or Expert.
 function buildHardAnswers(question) {
     const taken = new Set(question.answers.map(a => a.toLowerCase()));
     const candidates = [];
@@ -85,7 +92,7 @@ function buildHardAnswers(question) {
         });
     });
     shuffleArray(candidates);
-    const extra = candidates.slice(0, 4);
+    const extra = candidates.slice(0, getAnswerCount() - question.answers.length);
     const combined = question.answers.concat(extra);
     const correctText = question.answers[question.correct];
     const shuffled = [...combined];
@@ -109,7 +116,7 @@ function buildReverseQuestion(question) {
     const images = [question.image];
     // Hard mode always needs eight flag choices. Using the selected mode
     // directly keeps this correct even if another modifier rebuilt answers.
-    const answerCount = game.mode === MODES.hard ? 8 : question.answers.length;
+    const answerCount = Math.max(getAnswerCount(), question.answers.length);
     others.slice(0, answerCount - 1).forEach(q => images.push(q.image));
     shuffleArray(images);
     return {
@@ -134,7 +141,7 @@ function buildDoubleTroubleQuestion(firstQuestion) {
     const firstName = firstQuestion.answers[firstQuestion.correct];
     const secondName = secondQuestion.answers[secondQuestion.correct];
     const correctPair = firstName + " + " + secondName;
-    const answerCount = game.mode === MODES.hard ? 8 : 4;
+    const answerCount = getAnswerCount();
     const pairs = [{
         text: correctPair,
         images: [firstQuestion.image, secondQuestion.image]
@@ -184,7 +191,7 @@ function buildCapitalQuestion(question) {
         .filter(value => value !== capital);
     shuffleArray(candidates);
 
-    const answerCount = game.mode === MODES.hard ? 8 : 4;
+    const answerCount = getAnswerCount();
     const answers = [capital, ...candidates.slice(0, answerCount - 1)];
     shuffleArray(answers);
 

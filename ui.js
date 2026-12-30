@@ -643,7 +643,7 @@ function updateModeUI(){
 
     if(answersContainer){
 
-        if(game.mode === MODES.hard){
+        if(game.mode === MODES.hard || game.mode === MODES.expert){
 
             answersContainer.classList.add(
                 "answersHard"
@@ -657,6 +657,11 @@ function updateModeUI(){
             );
 
         }
+
+        answersContainer.classList.toggle(
+            "answersExpert",
+            game.mode === MODES.expert
+        );
 
     }
 

@@ -607,6 +607,64 @@ body{
 
 }
 
+/* Hard mode keeps eight choices within the same footprint as four normal
+   choices by using twice as many columns and half-sized answer controls. */
+.answers.answersHard{
+
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+
+    gap:6px;
+
+}
+
+.answers.answersHard .answer{
+
+    min-height:28px;
+
+    padding:6px;
+
+    font-size:.525rem;
+
+    border-radius:8px;
+
+}
+
+.answers.answersHard .answerFlag{
+
+    max-height:24px;
+
+    border-radius:4px;
+
+}
+
+.answers.answersExpert{
+
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+
+    gap:3px;
+
+}
+
+.answers.answersExpert .answer{
+
+    min-height:14px;
+
+    padding:3px;
+
+    font-size:.2625rem;
+
+    border-radius:5px;
+
+}
+
+.answers.answersExpert .answerFlag{
+
+    max-height:12px;
+
+    border-radius:2px;
+
+}
+
 
 
 /* STATS */
@@ -1798,6 +1856,18 @@ body{
     .answers{
 
         grid-template-columns:1fr 1fr;
+
+    }
+
+    .answers.answersHard{
+
+        grid-template-columns:repeat(4, minmax(0, 1fr));
+
+    }
+
+    .answers.answersExpert{
+
+        grid-template-columns:repeat(8, minmax(0, 1fr));
 
     }
 

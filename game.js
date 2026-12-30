@@ -131,7 +131,7 @@ function nextQuestion(){
 
     }
     else if(
-        game.mode === MODES.hard &&
+        (game.mode === MODES.hard || game.mode === MODES.expert) &&
         game.currentQuestion
     ){
 
@@ -236,10 +236,9 @@ function displayQuestion(question){
     // Reverse mode depending on a later UI refresh to expose choices 5–8.
     if(answersContainer){
 
-        answersContainer.classList.toggle(
-            "answersHard",
-            game.mode === MODES.hard
-        );
+        const expanded = game.mode === MODES.hard || game.mode === MODES.expert;
+        answersContainer.classList.toggle("answersHard", expanded);
+        answersContainer.classList.toggle("answersExpert", game.mode === MODES.expert);
 
     }
 
